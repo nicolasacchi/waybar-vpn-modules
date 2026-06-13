@@ -1,0 +1,43 @@
+// Example Waybar module definitions for waybar-vpn-modules.
+// Merge these into your ~/.config/waybar/config and reference the module
+// names in "modules-left" / "modules-center" / "modules-right", e.g.:
+//
+//   "modules-right": [..., "network", "custom/vpn", "custom/tailscale",
+//                     "cpu", "memory", "custom/mempressure", ...],
+//
+// (The "memory" module below is the stock Waybar one, shown here only to
+//  illustrate the swap fields + warning/critical states used in style.css.)
+{
+    "custom/vpn": {
+        "exec": "$HOME/.config/waybar/vpn.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "{}",
+        "tooltip": true,
+        "on-click": "$HOME/.config/waybar/protonvpn-menu.sh",
+        "on-click-right": "protonvpn disconnect && notify-send -a 'Proton VPN' Disconnected"
+    },
+
+    "custom/tailscale": {
+        "exec": "$HOME/.config/waybar/tailscale.sh",
+        "return-type": "json",
+        "interval": 5,
+        "format": "{}",
+        "tooltip": true
+    },
+
+    "custom/mempressure": {
+        "exec": "$HOME/.config/waybar/mempressure.sh",
+        "return-type": "json",
+        "interval": 3,
+        "format": "{}",
+        "tooltip": true
+    },
+
+    "memory": {
+        "interval": 5,
+        "states": { "warning": 80, "critical": 92 },
+        "tooltip-format": "RAM   {used:0.1f} / {total:0.1f} GiB  ({percentage}%)\nSwap  {swapUsed:0.1f} / {swapTotal:0.1f} GiB  ({swapPercentage}%)\nAvail {avail:0.1f} GiB free",
+        "format": "{used:0.1f}G {percentage}%   ⇄ {swapUsed:0.1f}G {swapPercentage}%"
+    }
+}

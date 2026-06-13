@@ -1,0 +1,78 @@
+/* Example styling for waybar-vpn-modules.
+ * Append to your ~/.config/waybar/style.css. Tweak colors to taste.
+ * The .critical animation reuses the @keyframes blink below. */
+
+@keyframes blink {
+    to {
+        background-color: #ffffff;
+        color: #000000;
+    }
+}
+
+/* --- Proton VPN ----------------------------------------------------------- */
+#custom-vpn {
+    padding: 0 10px;
+    margin: 0 5px;
+    background: #2c3e50;
+    color: #ffffff;
+}
+#custom-vpn.connected {
+    background: #26A65B;   /* green = traffic protected */
+    color: #ffffff;
+}
+#custom-vpn.disconnected {
+    background: #f53c3c;   /* red = no VPN */
+    color: #ffffff;
+}
+
+/* --- Tailscale ------------------------------------------------------------ */
+#custom-tailscale {
+    padding: 0 10px;
+    margin: 0 5px;
+    background: #2c3e50;
+    color: #ffffff;
+}
+#custom-tailscale.connected {
+    background: #4c6ef5;   /* indigo = up */
+    color: #ffffff;
+}
+#custom-tailscale.disconnected {
+    background: #2c3e50;
+    color: #95a5a6;        /* dim grey = off */
+}
+
+/* --- Memory pressure (PSI) ------------------------------------------------ */
+#custom-mempressure {
+    padding: 0 10px;
+    margin: 0 5px;
+    background: #34495e;
+    color: #ffffff;
+}
+#custom-mempressure.warning {
+    background: #f0932b;   /* orange = mild/sustained pressure */
+    color: #000000;
+}
+#custom-mempressure.critical {
+    background: #eb4d4b;   /* red + blink = actively thrashing */
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+/* --- stock memory module: warning/critical on RAM % ----------------------- */
+#memory.warning {
+    background: #f0932b;
+    color: #000000;
+}
+#memory.critical {
+    background: #eb4d4b;
+    color: #ffffff;
+    animation-name: blink;
+    animation-duration: 1s;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
